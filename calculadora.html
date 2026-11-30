@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora gratis: ¿tu horario cumple con la jornada de 40 horas? (2027–2030)</title>
+<meta name="description" content="Revisa en 1 minuto si el horario de tu negocio cumple con la reducción de jornada laboral en México: 46 h en 2027, 44 h en 2028, 42 h en 2029 y 40 h en 2030. Gratis y sin registro.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111517);--panel:light-dark(#f5f7f6,#1a2023);--ink:light-dark(#1d2327,#e6ebec);--mut:light-dark(#5b666b,#9fb0b5);--line:light-dark(#dfe5e3,#2b3439);--acc:light-dark(#11705a,#3fbf9c);--err:light-dark(#b42318,#ff8a80);--warn:light-dark(#9a5b00,#f0b252)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:24px max(4vw,14px) 56px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0 0 8px}h1 b{color:var(--acc)}h2{font-size:20px;margin:26px 0 8px}
+.note{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px;text-align:center}
+input,select{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;text-align:center}
+select{text-align:left}
+input:focus,select:focus,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+table{width:100%;border-collapse:collapse;margin-top:8px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.bad{background:color-mix(in srgb,var(--err) 15%,transparent);color:var(--err)}
+.box{background:var(--panel);border-radius:12px;padding:16px;margin:16px 0}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;min-height:44px}
+ul{padding-left:20px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Tu horario cumple con la jornada de <b>40 horas</b>?</h1>
+  <p>La reforma a la Ley Federal del Trabajo (DOF 1 de mayo de 2026) baja la jornada máxima cada 1 de enero: <b>46 h en 2027</b>, 44 h en 2028, 42 h en 2029 y 40 h en 2030. Escribe las horas que trabaja una persona y mira qué pasa cada año.</p>
+
+  <h2>Horas trabajadas por día</h2>
+  <div class="grid" id="days"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+    <div><label for="tipo" style="text-align:left">Tipo de jornada</label><select id="tipo"><option value="diurna">Diurna</option><option value="mixta">Mixta</option><option value="nocturna">Nocturna</option></select></div>
+    <div><label for="sal" style="text-align:left">Salario diario (opcional)</label><input id="sal" type="number" min="0" placeholder="MXN"></div>
+  </div>
+
+  <div class="box" id="summary" aria-live="polite"></div>
+  <table><thead><tr><th>Año</th><th>Máximo</th><th>Horas extra</th><th>Costo extra/semana</th><th>Estado</th></tr></thead><tbody id="years"></tbody></table>
+  <p class="note">Costo extra estimado: hora = salario diario ÷ horas de la jornada diaria; horas extra al doble hasta el tope del año y triples después. Herramienta informativa; no es asesoría legal.</p>
+
+  <div class="box">
+    <b>¿Tienes más de una persona o abres 6–7 días?</b>
+    <p>El Planificador JornadaClara calcula cuántas personas necesitas cada año hasta 2030, compara horas extra contra contratar, revisa el horario de todo tu equipo y genera el aviso al personal, el convenio de jornada y la política de registro electrónico.</p>
+    <a class="cta" href="index.html#precios" id="cta">Ver el Planificador · $590 MXN</a>
+  </div>
+
+  <h2>Lo esencial</h2>
+  <ul>
+    <li>El salario no puede bajar por la reducción de jornada.</li>
+    <li>Horas extra: máximo 4 al día y 4 días por semana; dobles hasta 9 h/semana en 2027 (10 en 2028, 11 en 2029, 12 en 2030); lo que exceda, máximo 4 h, se paga triple.</li>
+    <li>Un día de descanso por cada seis trabajados.</li>
+    <li>La ley exige registrar electrónicamente entradas y salidas; la STPS definirá los detalles y anunció una adopción gradual para micro y pequeñas empresas.</li>
+  </ul>
+  <p class="note">Fuente: DOF 01/05/2026, Decreto de reforma a la LFT en materia de reducción de la jornada laboral (transitorios Segundo y Cuarto). Actualizado el 29 de noviembre de 2026. Nada de lo que escribes sale de tu equipo.</p>
+</main>
+<script>
+/* JornadaClara engine — Mexico LFT reform (DOF 01/05/2026). Pure functions, no DOM.
+   Sources (verified 2026-11-25):
+   - Transitorio Segundo: jornada máxima semanal 2026:48, 2027:46, 2028:44, 2029:42, 2030:40 (desde el 1 de enero de cada año)
+   - Transitorio Cuarto / art. 66: horas extra (pagadas al doble) por semana 2026:9, 2027:9, 2028:10, 2029:11, 2030:12;
+     hasta 4 horas diarias, máximo 4 días por semana
+   - Art. 68: excedente sobre el art. 66, máximo 4 horas a la semana, pagado con 200% adicional (triple)
+   - Art. 61: jornada diaria 8 h diurna, 7 h nocturna, 7.5 h mixta
+   - Tope combinado de 12 horas diarias (ordinaria + extra), según la reforma y la STPS
+   - Un día de descanso por cada seis de trabajo (art. 69)
+   This is an estimation tool, not legal advice. */
+(function (root) {
+  const JORNADA = { 2026: 48, 2027: 46, 2028: 44, 2029: 42, 2030: 40 };
+  const EXTRA_DOBLES = { 2026: 9, 2027: 9, 2028: 10, 2029: 11, 2030: 12 };
+  const DIARIA = { diurna: 8, nocturna: 7, mixta: 7.5 };
+  const EXTRA_DIA_MAX = 4, EXTRA_DIAS_MAX = 4, TRIPLES_MAX = 4, TOPE_DIARIO = 12;
+  const YEARS = [2026, 2027, 2028, 2029, 2030];
+  const WEEKS_PER_MONTH = 30.4 / 7;
+
+  const yearOk = y => JORNADA[y] !== undefined;
+  const r2 = n => Math.round(n * 100) / 100;
+
+  function hoursBetween(open, close) {
+    // "HH:MM" strings; supports closing after midnight
+    const p = s => { const [h, m] = String(s || "0:0").split(":").map(Number); return (h || 0) + (m || 0) / 60; };
+    let d = p(close) - p(open);
+    if (d < 0) d += 24;
+    return r2(d);
+  }
+
+  /* ---------- 1) Review an individual weekly schedule ---------- */
+  function reviewWorker({ hours = [], tipo = "diurna", year = 2027, salarioDiario = 0 }) {
+    if (!yearOk(year)) throw new Error("Año fuera de rango (2026–2030)");
+    const daily = DIARIA[tipo] || 8;
+    const h = hours.map(x => Math.max(0, Number(x) || 0)).slice(0, 7);
+    while (h.length < 7) h.push(0);
+    const total = r2(h.reduce((a, b) => a + b, 0));
+    const daysWorked = h.filter(x => x > 0).length;
+    const weeklyMax = JORNADA[year];
+    const extra = r2(Math.max(0, total - weeklyMax));
+    const extraCap = EXTRA_DOBLES[year];
+    const dobles = r2(Math.min(extra, extraCap));
+    const triples = r2(Math.max(0, extra - extraCap));
+    const extraDays = h.filter(x => x > daily).length;
+    const maxDailyExtra = r2(Math.max(0, ...h.map(x => x - daily)));
+    const issues = [];
+    if (daysWorked >= 7) issues.push({ level: "error", code: "SIN_DESCANSO", msg: "Trabaja los 7 días: falta el día de descanso semanal (1 por cada 6)." });
+    if (h.some(x => x > TOPE_DIARIO)) issues.push({ level: "error", code: "TOPE_12H", msg: "Algún día supera 12 horas (ordinaria + extra)." });
+    if (triples > TRIPLES_MAX) issues.push({ level: "error", code: "EXCESO_EXTRA", msg: `Horas extra (${extra} h) superan el máximo legal de ${extraCap} dobles + ${TRIPLES_MAX} triples en ${year}.` });
+    else if (triples > 0) issues.push({ level: "warn", code: "TRIPLES", msg: `${triples} h superan el tope de ${extraCap} h dobles de ${year}: se pagan triples y deben ser excepcionales.` });
+    if (extraDays > EXTRA_DIAS_MAX) issues.push({ level: "error", code: "DIAS_EXTRA", msg: `Hay tiempo extra en ${extraDays} días; el máximo es ${EXTRA_DIAS_MAX} días por semana.` });
+    if (maxDailyExtra > EXTRA_DIA_MAX) issues.push({ level: "error", code: "EXTRA_DIA", msg: `Un día tiene ${maxDailyExtra} h extra; el máximo es ${EXTRA_DIA_MAX} h diarias.` });
+    if (extra > 0 && !issues.some(i => i.level === "error")) issues.push({ level: "info", code: "EXTRA_OK", msg: `${extra} h extra semanales dentro del tope de ${year}; deben pagarse al doble${triples ? " (y triples el excedente)" : ""}.` });
+    const hourly = salarioDiario > 0 ? salarioDiario / daily : 0;
+    const costoExtraSemana = r2(hourly * (dobles * 2 + triples * 3));
+    return { year, weeklyMax, total, daysWorked, extra, dobles, triples, extraCap, extraDays, costoExtraSemana,
+             compliant: !issues.some(i => i.level === "error"), issues };
+  }
+
+  /* ---------- 2) Coverage planning for a business ---------- */
+  function coverage(days, tipo = "diurna") {
+    // days: [{abre:"09:00", cierra:"21:00", personas:2}] x7 (personas 0 = cerrado)
+    const daily = DIARIA[tipo] || 8;
+    let hours = 0, shifts = 0;
+    const perDay = days.map(d => {
+      const p = Math.max(0, Math.floor(Number(d.personas) || 0));
+      const len = p > 0 ? hoursBetween(d.abre, d.cierra) : 0;
+      const turnos = p > 0 ? p * Math.ceil(len / daily) : 0;
+      hours += len * p; shifts += turnos;
+      return { horas: len, personas: p, turnos };
+    });
+    return { perDay, horasCobertura: r2(hours), turnosSemana: shifts };
+  }
+
+  function planYear({ days, tipo = "diurna", year = 2027, plantilla = 1, salarioDiario = 0, cargaPct = 30 }) {
+    if (!yearOk(year)) throw new Error("Año fuera de rango (2026–2030)");
+    const cov = coverage(days, tipo);
+    const J = JORNADA[year], cap = EXTRA_DOBLES[year];
+    const minPorHoras = Math.ceil(cov.horasCobertura / J);
+    const minPorTurnos = Math.ceil(cov.turnosSemana / 6);          // máx. 6 jornadas por persona por semana
+    const minimo = Math.max(minPorHoras, minPorTurnos, cov.horasCobertura > 0 ? 1 : 0);
+    const H = Math.max(1, Math.floor(plantilla) || 1);
+    const deficit = r2(Math.max(0, cov.horasCobertura - H * J));
+    const hourly = salarioDiario > 0 ? salarioDiario / (DIARIA[tipo] || 8) : 0;
+    // Option A: overtime spread across current staff
+    const extraPorPersona = r2(deficit / H);
+    const dobles = Math.min(extraPorPersona, cap), triples = Math.max(0, extraPorPersona - cap);
+    const legalA = triples <= TRIPLES_MAX && extraPorPersona <= EXTRA_DIA_MAX * EXTRA_DIAS_MAX;
+    const costoA = r2(H * hourly * (dobles * 2 + triples * 3) * WEEKS_PER_MONTH);
+    // Option B: hire
+    const contratar = Math.max(0, Math.ceil(deficit / J), minimo - H);
+    const costoB = r2(contratar * salarioDiario * 30.4 * (1 + cargaPct / 100));
+    let recomendacion;
+    if (deficit === 0 && H >= minimo) recomendacion = "CUMPLE";
+    else if (!legalA) recomendacion = "CONTRATAR";
+    else if (salarioDiario <= 0) recomendacion = "REVISAR";
+    else recomendacion = costoA <= costoB ? "HORAS_EXTRA" : "CONTRATAR";
+    return { year, jornada: J, extraCap: cap, ...cov, plantilla: H, minimo, minPorHoras, minPorTurnos, deficit,
+             opcionExtra: { extraPorPersona, dobles: r2(dobles), triples: r2(triples), legal: legalA, costoMensual: costoA,
+                            usaTriples: triples > 0 },
+             opcionContratar: { personas: contratar, costoMensual: costoB }, recomendacion };
+  }
+
+  function planAllYears(input) {
+    return YEARS.map(year => planYear({ ...input, year }));
+  }
+
+  /* ---------- 3) Suggested weekly patterns for one worker ---------- */
+  function fmtH(h) { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; }
+  function patterns(year = 2027, tipo = "diurna") {
+    const J = JORNADA[year], d = DIARIA[tipo] || 8, out = [];
+    const six = Math.min(d, J / 6);
+    out.push({ nombre: "6 días con jornada corta", dias: 6, detalle: `6 días × ${fmtH(six)} h`, total: r2(six * 6) });
+    if (J > 5 * d) out.push({ nombre: "5 días completos + 1 día corto", dias: 6, detalle: `5 días × ${fmtH(d)} h + 1 día × ${fmtH(Math.min(d, J - 5 * d))} h`, total: r2(5 * d + Math.min(d, J - 5 * d)) });
+    const five = Math.min(d, J / 5);
+    out.push({ nombre: "5 días y 2 de descanso", dias: 5, detalle: `5 días × ${fmtH(five)} h`, total: r2(five * 5) });
+    return out.map(p => ({ ...p, cumple: p.total <= J + 1e-9 }));
+  }
+
+  const api = { JORNADA, EXTRA_DOBLES, DIARIA, YEARS, EXTRA_DIA_MAX, EXTRA_DIAS_MAX, TRIPLES_MAX, TOPE_DIARIO,
+                hoursBetween, reviewWorker, coverage, planYear, planAllYears, patterns, fmtH };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.JC = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const D = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const init = [8,8,8,8,8,8,0];
+$("days").innerHTML = D.map((d, i) => `<div><label for="d${i}">${d}</label><input id="d${i}" type="number" min="0" max="24" step="0.5" value="${init[i]}"></div>`).join("");
+const money = n => "$" + Math.round(n).toLocaleString("es-MX");
+function run(){
+  const hours = D.map((_, i) => Math.max(0, Number($("d" + i).value) || 0));
+  const tipo = $("tipo").value, sal = Number($("sal").value) || 0;
+  const rs = JC.YEARS.filter(y => y >= 2027).map(y => JC.reviewWorker({ hours, tipo, year: y, salarioDiario: sal }));
+  $("years").innerHTML = rs.map(r => `<tr><td>${r.year}</td><td>${r.weeklyMax} h</td><td>${r.extra} h</td><td>${sal ? money(r.costoExtraSemana) : "—"}</td><td><span class="tag ${r.compliant ? "ok" : "bad"}">${r.compliant ? (r.extra ? "Cumple pagando extra" : "Cumple") : "No cumple"}</span></td></tr>`).join("");
+  const total = rs[0].total, first = rs.find(r => r.extra > 0), bad = rs.find(r => !r.compliant);
+  let msg = `<b>${total} horas a la semana.</b> `;
+  if (bad) msg += `En ${bad.year} este horario no cumple: ${bad.issues.filter(i => i.level === "error").map(i => i.msg).join(" ")}`;
+  else if (first) msg += `Desde ${first.year} genera ${first.extra} h extra que deben pagarse al doble${sal ? ` (≈ ${money(first.costoExtraSemana)} por semana por persona)` : ""}. En 2030 serán ${rs[rs.length - 1].extra} h.`;
+  else msg += "Cumple con el máximo de 40 horas sin horas extra.";
+  $("summary").innerHTML = msg;
+}
+document.querySelector("main").addEventListener("input", run);
+run();
+}
+</script>
+</body>
+</html>
