@@ -24,6 +24,8 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{padding:8px 6px;b
 .box{background:var(--panel);border-radius:12px;padding:16px;margin:16px 0}
 .cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;min-height:44px}
 ul{padding-left:20px}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 16px}.wa{background:#1fa855}
+.ghost2{background:transparent;color:var(--acc);border:2px solid var(--acc);font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -40,6 +42,10 @@ ul{padding-left:20px}
   </div>
 
   <div class="box" id="summary" aria-live="polite"></div>
+  <div class="share">
+    <a class="cta wa" id="wa" href="#" target="_blank" rel="noopener">Mándaselo a tu jefe por WhatsApp</a>
+    <button class="cta ghost2" id="sh" type="button">Compartir resultado</button>
+  </div>
   <table><thead><tr><th>Año</th><th>Máximo</th><th>Horas extra</th><th>Costo extra/semana</th><th>Estado</th></tr></thead><tbody id="years"></tbody></table>
   <p class="note">Costo extra estimado: hora = salario diario ÷ horas de la jornada diaria; horas extra al doble hasta el tope del año y triples después. Herramienta informativa; no es asesoría legal.</p>
 
@@ -201,7 +207,19 @@ function run(){
   else if (first) msg += `Desde ${first.year} genera ${first.extra} h extra que deben pagarse al doble${sal ? ` (≈ ${money(first.costoExtraSemana)} por semana por persona)` : ""}. En 2030 serán ${rs[rs.length - 1].extra} h.`;
   else msg += "Cumple con el máximo de 40 horas sin horas extra.";
   $("summary").innerHTML = msg;
+  let t = `Revisé un horario de ${total} h a la semana con la reforma de 40 horas. `;
+  if (bad) t += `En ${bad.year} ya no cumple con la ley.`;
+  else if (first) t += `Desde ${first.year} salen ${first.extra} h extra por semana que se pagan al doble, y en 2030 serán ${rs[rs.length - 1].extra} h.`;
+  else t += "Cumple hasta 2030 sin horas extra.";
+  shareText = t + " Revisa el tuyo gratis: https://jornadaclara.github.io/calculadora.html?s=wa";
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 }
+let shareText = "";
+$("sh").addEventListener("click", async () => {
+  if (navigator.share) { try { await navigator.share({ text: shareText }); } catch (e) {} }
+  else { try { await navigator.clipboard.writeText(shareText); $("sh").textContent = "Copiado ✓"; } catch (e) {} }
+});
+try { const src = new URLSearchParams(location.search).get("s"); if (src) sessionStorage.setItem("jc_src", src.slice(0, 20)); } catch (e) {}
 document.querySelector("main").addEventListener("input", run);
 run();
 }

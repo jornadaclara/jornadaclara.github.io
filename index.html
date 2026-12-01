@@ -77,5 +77,15 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);font
   <p><b>Proveedor:</b> JornadaClara (nombre comercial). Contacto: jornadaclara.mx@gmail.com. El pago se procesa a través de Hotmart; los datos del vendedor se muestran en la página de pago.</p>
   <p>JornadaClara es una herramienta informativa basada en el Decreto publicado en el DOF el 1 de mayo de 2026. No constituye asesoría legal. Ningún resultado está garantizado. No recopilamos datos personales en este sitio; las compras se procesan en Hotmart.</p>
 </footer>
+<script>
+try {
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) sessionStorage.setItem("jc_src", q.slice(0, 20));
+  const src = sessionStorage.getItem("jc_src") || "sitio";
+  document.querySelectorAll('a[href^="https://pay.hotmart.com/"]').forEach(a => {
+    const u = new URL(a.href); u.searchParams.set("src", src); a.href = u.toString();
+  });
+} catch (e) {}
+</script>
 </body>
 </html>
